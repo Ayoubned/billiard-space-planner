@@ -80,7 +80,11 @@
       </div>
     } @else if (projects().length === 0) {
       <div class="state-message empty-state">
-        <div class="empty-icon">+</div>
+        <a
+          routerLink="/projects/new"
+          class="empty-icon"
+          aria-label="Create new project"
+        >+</a>
         <h3>No projects found</h3>
         <p>
           @if (searchTerm() || selectedStatus()) {

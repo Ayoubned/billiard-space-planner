@@ -103,6 +103,10 @@ describe('ProjectsListComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.textContent).toContain('No projects found');
+
+    const emptyIcon = compiled.querySelector('.empty-icon') as HTMLAnchorElement;
+    expect(emptyIcon).not.toBeNull();
+    expect(emptyIcon.getAttribute('href')).toBe('/projects/new');
   });
 
   it('should search projects using the entered search term', () => {
