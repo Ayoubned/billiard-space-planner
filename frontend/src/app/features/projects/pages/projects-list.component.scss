@@ -252,6 +252,27 @@ table {
   background: #e8f3ee;
   border-radius: 12px;
   font-size: 26px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+
+  &:hover {
+    background: #d8ece2;
+    color: var(--color-felt);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-felt);
+    outline-offset: 2px;
+  }
 }
 
 .loader {
