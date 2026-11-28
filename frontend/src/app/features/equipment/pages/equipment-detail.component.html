@@ -1,0 +1,127 @@
+<section class="eq-page">
+  <div class="eq-back-row">
+    <a routerLink="/equipment" class="eq-back-link">← Back to equipment</a>
+  </div>
+
+  @if (isLoading()) {
+    <div class="eq-panel eq-state">
+      <span class="eq-loader"></span>
+      <p>Loading equipment details...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="eq-panel eq-state eq-state-error">
+      <h3>Unable to display equipment</h3>
+      <p>{{ errorMessage() }}</p>
+      <a routerLink="/equipment" class="eq-btn eq-btn-secondary">
+        Return to catalogue
+      </a>
+    </div>
+  } @else if (equipment(); as item) {
+    <header class="eq-page-header">
+      <div>
+        <p class="eq-eyebrow">{{ item.category.name }}</p>
+        <h1>{{ item.brand }} {{ item.name }}</h1>
+        <div class="eq-meta-row">
+          @if (item.isCustom) {
+            <span class="eq-badge eq-badge-custom">Custom</span>
+          } @else {
+            <span class="eq-badge eq-badge-seeded">Seeded</span>
+          }
+          <span class="eq-meta-code">Category code: {{ item.category.code }}</span>
+        </div>
+      </div>
+
+      @if (item.isCustom) {
+        <div class="eq-actions">
+          <a
+            [routerLink]="['/equipment', item.id, 'edit']"
+            class="eq-btn eq-btn-secondary"
+          >
+            Edit
+          </a>
+          <button
+            type="button"
+            class="eq-btn eq-btn-danger"
+            [disabled]="isDeleting()"
+            (click)="onDelete()"
+          >
+            {{ isDeleting() ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      }
+    </header>
+
+    @if (deleteError()) {
+      <div class="eq-alert-error" role="alert">
+        {{ deleteError() }}
+      </div>
+    }
+
+    <div class="eq-detail-grid">
+      <section class="eq-panel eq-card">
+        <h2>Outer dimensions</h2>
+        <dl class="eq-spec-list">
+          <div class="eq-spec-row">
+            <dt>Length</dt>
+            <dd>{{ formatDimension(item.outer.lengthMm) }}</dd>
+          </div>
+          <div class="eq-spec-row">
+            <dt>Width</dt>
+            <dd>{{ formatDimension(item.outer.widthMm) }}</dd>
+          </div>
+          <div class="eq-spec-row">
+            <dt>Height</dt>
+            <dd>{{ formatDimension(item.outer.heightMm) }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      @if (item.playingSurface; as surface) {
+        <section class="eq-panel eq-card" data-testid="playing-surface-section">
+          <h2>Playing surface</h2>
+          <dl class="eq-spec-list">
+            <div class="eq-spec-row">
+              <dt>Playing length</dt>
+              <dd>{{ formatDimension(surface.lengthMm) }}</dd>
+            </div>
+            <div class="eq-spec-row">
+              <dt>Playing width</dt>
+              <dd>{{ formatDimension(surface.widthMm) }}</dd>
+            </div>
+          </dl>
+        </section>
+      }
+
+      <section class="eq-panel eq-card">
+        <h2>Required clearances</h2>
+        <div class="eq-clearance-group">
+          <h3>Short ends (front/back)</h3>
+          <dl class="eq-spec-list">
+            <div class="eq-spec-row">
+              <dt>Front</dt>
+              <dd>{{ formatDimension(item.clearances.frontMm) }}</dd>
+            </div>
+            <div class="eq-spec-row">
+              <dt>Back</dt>
+              <dd>{{ formatDimension(item.clearances.backMm) }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="eq-clearance-group">
+          <h3>Long sides (left/right)</h3>
+          <dl class="eq-spec-list">
+            <div class="eq-spec-row">
+              <dt>Left</dt>
+              <dd>{{ formatDimension(item.clearances.leftMm) }}</dd>
+            </div>
+            <div class="eq-spec-row">
+              <dt>Right</dt>
+              <dd>{{ formatDimension(item.clearances.rightMm) }}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  }
+</section>

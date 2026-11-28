@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.eq-back-row {
+  margin-bottom: 16px;
+}
+
+.eq-back-link {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-felt);
+  }
+}
+
+.eq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eq-form-section {
+  padding: 24px;
+
+  h2 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    font-weight: 650;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+}
+
+.eq-subsection + .eq-subsection {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+}
+
+.eq-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.eq-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.eq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    height: 40px;
+    padding: 0 12px;
+    color: var(--text-primary);
+    background: var(--surface-primary);
+    border: 1px solid var(--border-default);
+    border-radius: 7px;
+    outline: none;
+
+    &:focus {
+      border-color: var(--color-felt);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--color-danger);
+    }
+  }
+}
+
+.eq-field-wide {
+  grid-column: 1 / -1;
+}
+
+.eq-error-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.eq-reload-link-wrap {
+  margin-top: 8px;
+}
+
+.eq-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .eq-form-grid,
+  .eq-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

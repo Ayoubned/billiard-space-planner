@@ -1,0 +1,327 @@
+<section class="eq-page">
+  <div class="eq-back-row">
+    <a
+      [routerLink]="isEditMode() && equipmentId() ? ['/equipment', equipmentId()] : ['/equipment']"
+      class="eq-back-link"
+    >
+      ← {{ isEditMode() ? 'Back to equipment details' : 'Back to equipment list' }}
+    </a>
+  </div>
+
+  @if (isLoading()) {
+    <div class="eq-panel eq-state">
+      <span class="eq-loader"></span>
+      <p>Loading equipment details...</p>
+    </div>
+  } @else if (loadError()) {
+    <div class="eq-panel eq-state eq-state-error">
+      <h3>Unable to load equipment</h3>
+      <p>{{ loadError() }}</p>
+      <a routerLink="/equipment" class="eq-btn eq-btn-secondary">
+        Return to equipment list
+      </a>
+    </div>
+  } @else {
+    <header class="eq-page-header">
+      <div>
+        <p class="eq-eyebrow">CUSTOM EQUIPMENT</p>
+        <h1>{{ isEditMode() ? 'Edit equipment' : 'New custom equipment' }}</h1>
+        <p class="eq-subtitle">
+          Enter physical outer dimensions and required clearances in whole millimetres.
+        </p>
+      </div>
+    </header>
+
+    @if (conflictError()) {
+      <div class="eq-alert-warning" role="alert" data-testid="conflict-banner">
+        <div>
+          <strong>Modified elsewhere:</strong> {{ conflictError() }}
+          Reloading will replace your unsaved edits with the latest values.
+        </div>
+        <button
+          type="button"
+          class="eq-btn eq-btn-secondary"
+          [disabled]="isReloading()"
+          (click)="reloadLatest()"
+        >
+          {{ isReloading() ? 'Reloading...' : 'Reload' }}
+        </button>
+      </div>
+    }
+
+    @if (formError()) {
+      <div class="eq-alert-error" role="alert" data-testid="form-error">
+        <div>{{ formError() }}</div>
+        @if (unmatchedErrors().length > 0) {
+          <ul class="eq-error-list">
+            @for (err of unmatchedErrors(); track err) {
+              <li>{{ err }}</li>
+            }
+          </ul>
+        }
+        @if (reloadNotFound()) {
+          <div class="eq-reload-link-wrap">
+            <a routerLink="/equipment" class="eq-back-link">Return to equipment list</a>
+          </div>
+        }
+      </div>
+    }
+
+    <form class="eq-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <section class="eq-panel eq-form-section">
+        <h2>Identity</h2>
+        <div class="eq-form-grid">
+          <div class="eq-field">
+            <label for="eq-category">
+              Category <span class="eq-required">*</span>
+            </label>
+            <select id="eq-category" formControlName="categoryCode">
+              @if (!isEditMode()) {
+                <option value="">Select a category...</option>
+              }
+              @for (cat of categories(); track cat.code) {
+                <option [value]="cat.code">{{ cat.name }}</option>
+              }
+            </select>
+            @if (controlError('categoryCode', 'Category'); as msg) {
+              <p class="eq-field-error">{{ msg }}</p>
+            }
+          </div>
+
+          <div class="eq-field">
+            <label for="eq-brand">
+              Brand <span class="eq-required">*</span>
+            </label>
+            <input
+              id="eq-brand"
+              type="text"
+              formControlName="brand"
+              maxlength="100"
+              placeholder="e.g. Rasson"
+            />
+            @if (controlError('brand', 'Brand'); as msg) {
+              <p class="eq-field-error">{{ msg }}</p>
+            }
+          </div>
+
+          <div class="eq-field eq-field-wide">
+            <label for="eq-name">
+              Name <span class="eq-required">*</span>
+            </label>
+            <input
+              id="eq-name"
+              type="text"
+              formControlName="name"
+              maxlength="150"
+              placeholder="e.g. Custom 7 ft Tournament Table"
+            />
+            @if (controlError('name', 'Name'); as msg) {
+              <p class="eq-field-error">{{ msg }}</p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="eq-panel eq-form-section">
+        <h2>Dimensions (mm)</h2>
+
+        <div class="eq-subsection" formGroupName="outer">
+          <h3>Outer dimensions</h3>
+          <div class="eq-form-grid eq-grid-3">
+            <div class="eq-field">
+              <label for="eq-outer-length">
+                Outer length (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-outer-length"
+                type="number"
+                step="1"
+                formControlName="lengthMm"
+              />
+              @if (controlError('outer.lengthMm', 'Outer length (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+
+            <div class="eq-field">
+              <label for="eq-outer-width">
+                Outer width (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-outer-width"
+                type="number"
+                step="1"
+                formControlName="widthMm"
+              />
+              @if (controlError('outer.widthMm', 'Outer width (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+
+            <div class="eq-field">
+              <label for="eq-outer-height">
+                Outer height (mm)
+              </label>
+              <input
+                id="eq-outer-height"
+                type="number"
+                step="1"
+                formControlName="heightMm"
+              />
+              @if (controlError('outer.heightMm', 'Outer height (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-subsection" formGroupName="playingSurface">
+          <h3>Playing surface (optional)</h3>
+          <div class="eq-form-grid eq-grid-2">
+            <div class="eq-field">
+              <label for="eq-playing-length">
+                Playing length (mm)
+              </label>
+              <input
+                id="eq-playing-length"
+                type="number"
+                step="1"
+                formControlName="lengthMm"
+              />
+              @if (controlError('playingSurface.lengthMm', 'Playing length (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+
+            <div class="eq-field">
+              <label for="eq-playing-width">
+                Playing width (mm)
+              </label>
+              <input
+                id="eq-playing-width"
+                type="number"
+                step="1"
+                formControlName="widthMm"
+              />
+              @if (controlError('playingSurface.widthMm', 'Playing width (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+          </div>
+
+          @if (form.controls.playingSurface.hasError('playingSurfaceIncomplete') && (form.controls.playingSurface.touched || submitted())) {
+            <p class="eq-field-error" data-testid="playing-surface-group-error">
+              Provide both playing surface dimensions, or leave both empty.
+            </p>
+          }
+          @if (form.controls.playingSurface.hasError('serverError')) {
+            <p class="eq-field-error" data-testid="playing-surface-server-error">
+              {{ form.controls.playingSurface.getError('serverError') }}
+            </p>
+          }
+          @if (form.hasError('playingLengthExceedsOuter') && (form.controls.playingSurface.touched || form.controls.outer.touched || submitted())) {
+            <p class="eq-field-error" data-testid="playing-length-exceeds-error">
+              Playing length cannot exceed outer length.
+            </p>
+          }
+          @if (form.hasError('playingWidthExceedsOuter') && (form.controls.playingSurface.touched || form.controls.outer.touched || submitted())) {
+            <p class="eq-field-error" data-testid="playing-width-exceeds-error">
+              Playing width cannot exceed outer width.
+            </p>
+          }
+        </div>
+      </section>
+
+      <section class="eq-panel eq-form-section" formGroupName="clearances">
+        <h2>Required clearances (mm)</h2>
+
+        <div class="eq-subsection">
+          <h3>Short ends (front/back)</h3>
+          <div class="eq-form-grid eq-grid-2">
+            <div class="eq-field">
+              <label for="eq-clearance-front">
+                Front clearance (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-clearance-front"
+                type="number"
+                step="1"
+                formControlName="frontMm"
+              />
+              @if (controlError('clearances.frontMm', 'Front clearance (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+
+            <div class="eq-field">
+              <label for="eq-clearance-back">
+                Back clearance (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-clearance-back"
+                type="number"
+                step="1"
+                formControlName="backMm"
+              />
+              @if (controlError('clearances.backMm', 'Back clearance (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-subsection">
+          <h3>Long sides (left/right)</h3>
+          <div class="eq-form-grid eq-grid-2">
+            <div class="eq-field">
+              <label for="eq-clearance-left">
+                Left clearance (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-clearance-left"
+                type="number"
+                step="1"
+                formControlName="leftMm"
+              />
+              @if (controlError('clearances.leftMm', 'Left clearance (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+
+            <div class="eq-field">
+              <label for="eq-clearance-right">
+                Right clearance (mm) <span class="eq-required">*</span>
+              </label>
+              <input
+                id="eq-clearance-right"
+                type="number"
+                step="1"
+                formControlName="rightMm"
+              />
+              @if (controlError('clearances.rightMm', 'Right clearance (mm)'); as msg) {
+                <p class="eq-field-error">{{ msg }}</p>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="eq-form-actions">
+        <button
+          type="button"
+          class="eq-btn eq-btn-secondary"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="eq-btn eq-btn-primary"
+          [disabled]="isSubmitting() || isLoading()"
+        >
+          {{ isSubmitting() ? 'Saving...' : isEditMode() ? 'Save changes' : 'Create equipment' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

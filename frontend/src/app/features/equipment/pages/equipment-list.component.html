@@ -1,0 +1,177 @@
+<section class="eq-page">
+  <header class="eq-page-header">
+    <div>
+      <p class="eq-eyebrow">CATALOGUE</p>
+      <h1>Equipment</h1>
+      <p class="eq-subtitle">
+        Browse billiard and babyfoot tables with outer dimensions and clearances for room planning.
+      </p>
+    </div>
+
+    <a routerLink="/equipment/new" class="eq-btn eq-btn-primary">
+      + New equipment
+    </a>
+  </header>
+
+  <section class="eq-panel">
+    <div class="eq-panel-header">
+      <div>
+        <h2>Catalogue items</h2>
+        <p>{{ totalElements() }} items found</p>
+      </div>
+    </div>
+
+    <div class="eq-filters">
+      <div class="eq-search-box">
+        <input
+          type="search"
+          placeholder="Search by brand or name..."
+          [value]="searchInputValue()"
+          (input)="onSearchInput($event)"
+          aria-label="Search equipment"
+        />
+      </div>
+
+      <select
+        [value]="selectedCategory()"
+        (change)="onCategoryChange($event)"
+        aria-label="Filter by category"
+      >
+        <option value="">All categories</option>
+        @for (category of categories(); track category.code) {
+          <option [value]="category.code">{{ category.name }}</option>
+        }
+      </select>
+
+      <div class="eq-source-group" role="group" aria-label="Filter by source">
+        <button
+          type="button"
+          class="eq-source-btn"
+          [class.is-selected]="sourceFilter() === 'ALL'"
+          (click)="onSourceChange('ALL')"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="eq-source-btn"
+          [class.is-selected]="sourceFilter() === 'CUSTOM'"
+          (click)="onSourceChange('CUSTOM')"
+        >
+          Custom
+        </button>
+        <button
+          type="button"
+          class="eq-source-btn"
+          [class.is-selected]="sourceFilter() === 'SEEDED'"
+          (click)="onSourceChange('SEEDED')"
+        >
+          Seeded
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="eq-btn eq-btn-secondary"
+        (click)="clearFilters()"
+      >
+        Clear
+      </button>
+    </div>
+
+    @if (isLoading()) {
+      <div class="eq-state">
+        <span class="eq-loader"></span>
+        <p>Loading equipment...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="eq-state eq-state-error">
+        <h3>Something went wrong</h3>
+        <p>{{ errorMessage() }}</p>
+        <button
+          type="button"
+          class="eq-btn eq-btn-primary"
+          (click)="loadEquipment()"
+        >
+          Try again
+        </button>
+      </div>
+    } @else if (equipment().length === 0) {
+      <div class="eq-state">
+        <h3>No equipment found</h3>
+        <p>
+          @if (searchTerm() || selectedCategory() || sourceFilter() !== 'ALL') {
+            Try changing your search or filters.
+          } @else {
+            No equipment items are available in the catalogue.
+          }
+        </p>
+      </div>
+    } @else {
+      <div class="eq-table-wrapper">
+        <table class="eq-table">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Category</th>
+              <th>Outer dimensions (L × W × H)</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of equipment(); track item.id) {
+              <tr>
+                <td>{{ item.brand }}</td>
+                <td>
+                  <a
+                    class="eq-item-link"
+                    [routerLink]="['/equipment', item.id]"
+                  >
+                    {{ item.name }}
+                  </a>
+                </td>
+                <td>{{ item.category.name }}</td>
+                <td class="eq-dim-cell">
+                  {{ formatDimension(item.outer.lengthMm) }} ×
+                  {{ formatDimension(item.outer.widthMm) }} ×
+                  {{ formatDimension(item.outer.heightMm) }}
+                </td>
+                <td>
+                  @if (item.isCustom) {
+                    <span class="eq-badge eq-badge-custom">Custom</span>
+                  } @else {
+                    <span class="eq-badge eq-badge-seeded">Seeded</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="eq-pagination">
+        <span>Page {{ page() + 1 }} of {{ totalPages() }}</span>
+
+        <div class="eq-pagination-actions">
+          <button
+            type="button"
+            class="eq-btn eq-btn-secondary"
+            [disabled]="page() === 0"
+            (click)="previousPage()"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            class="eq-btn eq-btn-secondary"
+            [disabled]="page() + 1 >= totalPages()"
+            (click)="nextPage()"
+          >
+            Next
+          </button>
+        </div>
+      </footer>
+    }
+  </section>
+</section>

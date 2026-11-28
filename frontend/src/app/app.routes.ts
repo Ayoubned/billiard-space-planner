@@ -35,6 +35,34 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'equipment/new',
+    loadComponent: () =>
+      import('./features/equipment/pages/equipment-form.component').then(
+        (component) => component.EquipmentFormComponent,
+      ),
+  },
+  {
+    path: 'equipment/:id/edit',
+    loadComponent: () =>
+      import('./features/equipment/pages/equipment-form.component').then(
+        (component) => component.EquipmentFormComponent,
+      ),
+  },
+  {
+    path: 'equipment/:id',
+    loadComponent: () =>
+      import('./features/equipment/pages/equipment-detail.component').then(
+        (component) => component.EquipmentDetailComponent,
+      ),
+  },
+  {
+    path: 'equipment',
+    loadComponent: () =>
+      import('./features/equipment/pages/equipment-list.component').then(
+        (component) => component.EquipmentListComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'projects',
   },

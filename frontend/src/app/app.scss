@@ -2,3 +2,59 @@
   display: block;
   min-height: 100dvh;
 }
+
+.app-header {
+  background: var(--surface-primary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  height: var(--toolbar-height);
+  margin: 0 auto;
+  padding: 0 40px;
+  gap: 24px;
+}
+
+.app-brand {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-nav-link {
+  padding: 8px 14px;
+  color: var(--text-secondary);
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+  }
+
+  &.is-active {
+    color: var(--color-felt);
+    background: var(--color-felt-tint);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header-inner {
+    padding: 0 16px;
+  }
+}
