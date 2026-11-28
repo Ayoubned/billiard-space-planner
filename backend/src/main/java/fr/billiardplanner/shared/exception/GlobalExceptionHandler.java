@@ -1,11 +1,15 @@
 package fr.billiardplanner.shared.exception;
 
+import fr.billiardplanner.catalogue.application.EquipmentNotFoundException;
+import fr.billiardplanner.catalogue.domain.SeededEquipmentModificationException;
+import fr.billiardplanner.catalogue.domain.StaleEquipmentVersionException;
 import fr.billiardplanner.floorplan.application.FloorPlanNotFoundException;
 import fr.billiardplanner.project.application.ProjectNotFoundException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -18,7 +22,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({
             ProjectNotFoundException.class,
-            FloorPlanNotFoundException.class
+            FloorPlanNotFoundException.class,
+            EquipmentNotFoundException.class
     })
     public ProblemDetail handleNotFound(RuntimeException exception) {
         return ProblemDetail.forStatusAndDetail(
@@ -69,6 +74,27 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
                 exception.getMessage()
+        );
+    }
+
+    @ExceptionHandler(SeededEquipmentModificationException.class)
+    public ProblemDetail handleSeededEquipmentModification(
+            SeededEquipmentModificationException exception
+    ) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN,
+                exception.getMessage()
+        );
+    }
+
+    @ExceptionHandler({
+            StaleEquipmentVersionException.class,
+            ObjectOptimisticLockingFailureException.class
+    })
+    public ProblemDetail handleOptimisticLockConflict(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                "The equipment was updated or deleted by another transaction"
         );
     }
 
