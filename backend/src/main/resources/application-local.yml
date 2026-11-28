@@ -14,3 +14,7 @@ logging:
   level:
     fr.billiardplanner: DEBUG
     org.hibernate.SQL: INFO
+
+billiard-planner:
+  storage:
+    floor-plans-directory: ./data/floor-plans
