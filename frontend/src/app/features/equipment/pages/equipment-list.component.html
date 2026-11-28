@@ -97,13 +97,18 @@
         </button>
       </div>
     } @else if (equipment().length === 0) {
-      <div class="eq-state">
+      <div class="list-state-message empty-state">
+        <a
+          routerLink="/equipment/new"
+          class="empty-icon"
+          aria-label="New equipment"
+        >+</a>
         <h3>No equipment found</h3>
         <p>
           @if (searchTerm() || selectedCategory() || sourceFilter() !== 'ALL') {
             Try changing your search or filters.
           } @else {
-            No equipment items are available in the catalogue.
+            Create your first custom equipment item to start planning a billiard room.
           }
         </p>
       </div>

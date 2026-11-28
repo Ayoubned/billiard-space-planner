@@ -66,12 +66,12 @@
     </div>
 
     @if (isLoading()) {
-      <div class="state-message">
+      <div class="list-state-message">
         <span class="loader"></span>
         <p>Loading projects...</p>
       </div>
     } @else if (errorMessage()) {
-      <div class="state-message error-state">
+      <div class="list-state-message error-state">
         <h3>Something went wrong</h3>
         <p>{{ errorMessage() }}</p>
         <button class="button button-primary" (click)="loadProjects()">
@@ -79,7 +79,7 @@
         </button>
       </div>
     } @else if (projects().length === 0) {
-      <div class="state-message empty-state">
+      <div class="list-state-message empty-state">
         <a
           routerLink="/projects/new"
           class="empty-icon"

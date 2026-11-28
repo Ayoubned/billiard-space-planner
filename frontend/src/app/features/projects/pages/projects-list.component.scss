@@ -217,64 +217,6 @@ table {
   background: #e2e8f0;
 }
 
-.state-message {
-  display: flex;
-  min-height: 260px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 32px;
-  text-align: center;
-
-  p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 13px;
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 16px;
-  }
-}
-
-.error-state h3 {
-  color: var(--color-danger);
-}
-
-.empty-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  color: var(--color-felt);
-  background: #e8f3ee;
-  border-radius: 12px;
-  font-size: 26px;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 150ms ease,
-    color 150ms ease,
-    transform 150ms ease;
-
-  &:hover {
-    background: #d8ece2;
-    color: var(--color-felt);
-    transform: scale(1.05);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-felt);
-    outline-offset: 2px;
-  }
-}
-
 .loader {
   width: 25px;
   height: 25px;

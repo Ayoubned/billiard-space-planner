@@ -90,6 +90,10 @@ describe('EquipmentListComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.eq-loader')).not.toBeNull();
     expect(compiled.textContent).toContain('Loading equipment...');
+    expect(compiled.querySelector('.empty-state')).toBeNull();
+    expect(
+      compiled.querySelector('.eq-panel a[href="/equipment/new"]'),
+    ).toBeNull();
   });
 
   it('should load categories and equipment rows, rendering dash for null height and Custom badge', () => {
@@ -134,7 +138,7 @@ describe('EquipmentListComponent', () => {
     expect(newButton.getAttribute('href')).toBe('/equipment/new');
   });
 
-  it('should display empty state when no equipment is found', () => {
+  it('should display empty state with "+" tile linking to /equipment/new and no labelled button', () => {
     getEquipmentMock.mockReturnValue(
       of({
         items: [],
@@ -148,10 +152,33 @@ describe('EquipmentListComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('No equipment found');
+    const emptyState = compiled.querySelector('.list-state-message.empty-state');
+    expect(emptyState).not.toBeNull();
+    expect(emptyState?.textContent).toContain('No equipment found');
+    expect(emptyState?.textContent).toContain(
+      'Create your first custom equipment item to start planning a billiard room.',
+    );
+
+    const emptyIcon = emptyState?.querySelector('.empty-icon') as HTMLAnchorElement;
+    expect(emptyIcon).not.toBeNull();
+    expect(emptyIcon.textContent?.trim()).toBe('+');
+    expect(emptyIcon.getAttribute('href')).toBe('/equipment/new');
+    expect(emptyIcon.getAttribute('aria-label')).toBe('New equipment');
+    expect(emptyState?.textContent).not.toContain('New equipment');
+
+    // Filtered empty state shows the filtered hint and preserves the "+" tile
+    const customBtn = compiled.querySelectorAll('.eq-source-btn')[1] as HTMLButtonElement;
+    customBtn.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.empty-state')?.textContent).toContain(
+      'Try changing your search or filters.',
+    );
+    expect(
+      compiled.querySelector('.empty-state .empty-icon')?.getAttribute('href'),
+    ).toBe('/equipment/new');
   });
 
-  it('should display error state when server is unreachable', () => {
+  it('should display error state when server is unreachable without empty-state tile', () => {
     getEquipmentMock.mockReturnValue(
       throwError(() => new HttpErrorResponse({ status: 0 })),
     );
@@ -161,6 +188,8 @@ describe('EquipmentListComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Something went wrong');
     expect(compiled.textContent).toContain('Unable to reach the server.');
+    expect(compiled.querySelector('.empty-state')).toBeNull();
+    expect(compiled.querySelector('.empty-icon')).toBeNull();
   });
 
   it('should debounce search input and reset page to 0', () => {
