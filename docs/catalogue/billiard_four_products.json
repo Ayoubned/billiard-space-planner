@@ -1,0 +1,144 @@
+{
+  "application": "Billiard Space Planner",
+  "purpose": "Reference catalogue of researched billiard tables for room space planning and clearance calculations.",
+  "products": [
+    {
+      "brand": "Rasson",
+      "model": "Apollo",
+      "category": "ENGLISH_POOL",
+      "table_size": "7 ft",
+      "data_status": "READY_FOR_PLACEMENT",
+      "placement_ready": true,
+      "outer_dimensions": {
+        "length_mm": 2120,
+        "width_mm": 1205,
+        "height_mm": 830
+      },
+      "playing_surface": {
+        "length_mm": 1830,
+        "width_mm": 915
+      },
+      "clearance_requirements": {
+        "front_mm": 1450,
+        "back_mm": 1450,
+        "left_mm": 1450,
+        "right_mm": 1450,
+        "orientation_note": "Front and back represent short ends; left and right represent long sides."
+      },
+      "supplementary_technical_info": {
+        "slate": "19 mm one-piece slate",
+        "cushions": "Rasson Pro L77 cushions",
+        "rails": "Solid wood and HPL rails",
+        "legs": "Steel legs, inverted-V design with four spread legs"
+      },
+      "source_attribution": {
+        "outer_dimensions": "Manufacturer technical data sheet (Rasson).",
+        "playing_surface": "Official English 8-ball regulation 7 ft playing surface.",
+        "clearances": "Assumption based on standard 57-inch English pool cue (approx 1448 mm) plus backswing stroke allowance (not a manufacturer specification)."
+      }
+    },
+    {
+      "brand": "Rasson",
+      "model": "Ironman",
+      "category": "ENGLISH_POOL",
+      "table_size": "7 ft",
+      "data_status": "READY_FOR_PLACEMENT",
+      "placement_ready": true,
+      "outer_dimensions": {
+        "length_mm": 2120,
+        "width_mm": 1205,
+        "height_mm": 830
+      },
+      "playing_surface": {
+        "length_mm": 1830,
+        "width_mm": 915
+      },
+      "clearance_requirements": {
+        "front_mm": 1450,
+        "back_mm": 1450,
+        "left_mm": 1450,
+        "right_mm": 1450,
+        "orientation_note": "Front and back represent short ends; left and right represent long sides."
+      },
+      "supplementary_technical_info": {
+        "slate": "19 mm one-piece slate",
+        "cushions": "Rasson Pro L77 cushions",
+        "rails": "Solid wood and HPL rails",
+        "legs": "Steel legs, minimalist design; table cover included"
+      },
+      "source_attribution": {
+        "outer_dimensions": "Manufacturer technical data sheet (Rasson).",
+        "playing_surface": "Official English 8-ball regulation 7 ft playing surface.",
+        "clearances": "Assumption based on standard 57-inch English pool cue (approx 1448 mm) plus backswing stroke allowance (not a manufacturer specification)."
+      }
+    },
+    {
+      "brand": "Supreme Pool",
+      "model": "Winner",
+      "category": "ENGLISH_POOL",
+      "table_size": "7 ft",
+      "data_status": "AWAITING_DIMENSIONS",
+      "placement_ready": false,
+      "outer_dimensions": {
+        "length_mm": null,
+        "width_mm": null,
+        "height_mm": null
+      },
+      "playing_surface": {
+        "length_mm": 1829,
+        "width_mm": 914
+      },
+      "clearance_requirements": {
+        "front_mm": 1450,
+        "back_mm": 1450,
+        "left_mm": 1450,
+        "right_mm": 1450,
+        "orientation_note": "Front and back represent short ends; left and right represent long sides."
+      },
+      "supplementary_technical_info": {
+        "slate": "19 mm precision-ground single-piece Italian slate (1905 x 990 mm)",
+        "cushions": "Standard English pool profile cushions",
+        "note": "Documented in catalogue, but cannot be used for accurate room placement until outer dimensions are confirmed."
+      },
+      "source_attribution": {
+        "outer_dimensions": "Outer cabinet dimensions unconfirmed; awaiting manufacturer verification. Outer dimensions set to null per policy against estimating outer dimensions.",
+        "playing_surface": "Standard UK 7 ft tournament playing area (1829 x 914 mm).",
+        "clearances": "Assumption based on standard 57-inch English pool cue (approx 1448 mm) plus backswing stroke allowance (not a manufacturer specification)."
+      }
+    },
+    {
+      "brand": "Supreme Billard",
+      "model": "Match",
+      "category": "ENGLISH_POOL",
+      "table_size": "7 ft",
+      "data_status": "AWAITING_DIMENSIONS",
+      "placement_ready": false,
+      "outer_dimensions": {
+        "length_mm": null,
+        "width_mm": null,
+        "height_mm": null
+      },
+      "playing_surface": {
+        "length_mm": 1829,
+        "width_mm": 914
+      },
+      "clearance_requirements": {
+        "front_mm": 1450,
+        "back_mm": 1450,
+        "left_mm": 1450,
+        "right_mm": 1450,
+        "orientation_note": "Front and back represent short ends; left and right represent long sides."
+      },
+      "supplementary_technical_info": {
+        "slate": "19 mm precision-ground single-piece Italian slate (1905 x 990 mm)",
+        "cushions": "Match profile tournament cushions",
+        "note": "Official tournament table endorsed by World Eightball Pool Federation. Documented in catalogue, but cannot be used for accurate room placement until outer dimensions are confirmed."
+      },
+      "source_attribution": {
+        "outer_dimensions": "Outer cabinet dimensions unconfirmed; awaiting manufacturer verification. Outer dimensions set to null per policy against estimating outer dimensions.",
+        "playing_surface": "Standard UK 7 ft tournament playing area (1829 x 914 mm).",
+        "clearances": "Assumption based on standard 57-inch English pool cue (approx 1448 mm) plus backswing stroke allowance (not a manufacturer specification)."
+      }
+    }
+  ]
+}
