@@ -87,27 +87,29 @@
             {{ floorPlanStatusLabel(floorPlan.status) }}
           </span>
           
-          <app-floor-plan-preview
-            [projectId]="projectId()"
-            [floorPlan]="floorPlan"
-          />
-          <button
-            type="button"
-            class="file-action-button"
-            (click)="downloadFloorPlan(floorPlan)"
-            [disabled]="downloadingId() !== null"
-          >
-            {{ downloadingId() === floorPlan.id ? 'Downloading...' : 'Download' }}
-          </button>
+          <div class="floor-plan-actions">
+            <app-floor-plan-preview
+              [projectId]="projectId()"
+              [floorPlan]="floorPlan"
+            />
+            <button
+              type="button"
+              class="file-action-button"
+              (click)="downloadFloorPlan(floorPlan)"
+              [disabled]="downloadingId() !== null"
+            >
+              {{ downloadingId() === floorPlan.id ? 'Downloading...' : 'Download' }}
+            </button>
 
-          <button
-            type="button"
-            class="file-action-button delete-button"
-            (click)="deleteFloorPlan(floorPlan)"
-            [disabled]="deletingId() !== null"
-          >
-            {{ deletingId() === floorPlan.id ? 'Deleting...' : 'Delete' }}
-          </button>
+            <button
+              type="button"
+              class="file-action-button delete-button"
+              (click)="deleteFloorPlan(floorPlan)"
+              [disabled]="deletingId() !== null"
+            >
+              {{ deletingId() === floorPlan.id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </div>
         </article>
       }
     }
