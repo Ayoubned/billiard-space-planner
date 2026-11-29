@@ -5,7 +5,7 @@ import java.io.InputStream;
 
 public interface FloorPlanStorage {
 
-    StoredFile store(InputStream inputStream, long maxSizeBytes) throws IOException;
+    StoredFile store(InputStream inputStream, long maxBytes) throws IOException;
 
     InputStream open(String storageKey) throws IOException;
 

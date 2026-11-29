@@ -6,6 +6,7 @@
 # Local storage
 /storage/
 /.data/
+/backend/data/
 
 # Java / Maven
 backend/target/
